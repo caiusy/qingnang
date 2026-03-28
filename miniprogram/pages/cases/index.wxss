@@ -1,0 +1,5 @@
+.card .card {
+  background: #f9fafb;
+  box-shadow: none;
+  border: 1rpx solid #e5e7eb;
+}

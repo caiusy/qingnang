@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="card">
+    <view class="title">分类管理</view>
+    <input class="input" placeholder="新分类名称" data-field="newCategoryName" bindinput="onInput" value="{{newCategoryName}}" />
+    <button class="btn" bindtap="addCategory">新增分类</button>
+    <block wx:for="{{categories}}" wx:key="category_id" wx:for-item="cat">
+      <view class="card">
+        <view>{{cat.name}}</view>
+        <view class="muted">ID: {{cat.category_id}}</view>
+        <button wx:if="{{cat.category_id !== 'uncategorized'}}" class="btn" data-id="{{cat.category_id}}" bindtap="startRename">重命名</button>
+        <button wx:if="{{cat.category_id !== 'uncategorized'}}" class="btn btn-danger" data-id="{{cat.category_id}}" bindtap="removeCategory">删除</button>
+      </view>
+    </block>
+
+    <view wx:if="{{renameCategoryId}}">
+      <input class="input" placeholder="新名称" data-field="renameValue" bindinput="onInput" value="{{renameValue}}" />
+      <button class="btn" bindtap="confirmRename">确认重命名</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">PIN设置</view>
+    <input class="input" type="number" password placeholder="旧PIN" data-field="oldPin" bindinput="onInput" value="{{oldPin}}" />
+    <input class="input" type="number" password placeholder="新PIN" data-field="newPin" bindinput="onInput" value="{{newPin}}" />
+    <button class="btn" bindtap="updatePin">更新PIN</button>
+    <button class="btn btn-danger" bindtap="lockNow">立即锁定</button>
+  </view>
+</view>

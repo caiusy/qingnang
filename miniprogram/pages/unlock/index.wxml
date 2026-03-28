@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="card">
+    <view class="title">病例库解锁</view>
+    <view class="muted">{{hint}}</view>
+    <input class="input" type="number" password placeholder="请输入4-8位PIN" maxlength="8" bindinput="onPinInput" value="{{pin}}" />
+    <input wx:if="{{mode === 'setup'}}" class="input" type="number" password placeholder="请再次输入PIN" maxlength="8" bindinput="onConfirmInput" value="{{confirmPin}}" />
+    <button class="btn btn-primary" bindtap="submit">{{mode === 'setup' ? '设置并进入' : '解锁进入'}}</button>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="card">
+    <view class="title">病例列表</view>
+    <input class="input" placeholder="搜索标题或备注" bindinput="onSearchInput" value="{{searchKeyword}}" />
+    <button class="btn" bindtap="applySearch">搜索</button>
+
+    <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange">
+      <view class="input">分类筛选：{{activeCategoryName}}</view>
+    </picker>
+
+    <button class="btn btn-primary" bindtap="openCreate">新增病例</button>
+    <button class="btn" bindtap="openExport">导出</button>
+    <button class="btn" bindtap="openSettings">设置</button>
+  </view>
+
+  <block wx:for="{{groups}}" wx:key="date" wx:for-item="group">
+    <view class="card">
+      <view class="title">{{group.date}}</view>
+      <block wx:for="{{group.items}}" wx:key="case_id" wx:for-item="caseItem">
+        <view class="card">
+          <view>{{caseItem.title}}</view>
+          <view class="muted">分类：{{caseItem.category_id}}</view>
+          <view class="muted">更新时间：{{caseItem.updated_at}}</view>
+          <button class="btn" data-id="{{caseItem.case_id}}" bindtap="openEdit">编辑</button>
+          <button class="btn btn-danger" data-id="{{caseItem.case_id}}" bindtap="deleteCase">删除</button>
+        </view>
+      </block>
+    </view>
+  </block>
+
+  <view wx:if="{{groups.length === 0}}" class="card muted">暂无病例数据</view>
+</view>

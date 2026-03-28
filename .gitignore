@@ -1,0 +1,3 @@
+project.private.config.json
+miniprogram/config/ocr.local.js
+*.log

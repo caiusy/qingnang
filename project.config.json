@@ -1,0 +1,23 @@
+{
+  "description": "Medical case miniapp CCPM workspace",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmManually": false,
+    "compileHotReLoad": true,
+    "ignoreUploadUnusedFiles": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "trial",
+  "appid": "touristappid",
+  "projectname": "medical-case-miniapp-ccpm",
+  "condition": {},
+  "miniprogramRoot": "miniprogram/"
+}

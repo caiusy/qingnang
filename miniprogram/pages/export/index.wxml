@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="card">
+    <view class="title">导出病例</view>
+    <button class="btn btn-primary" bindtap="exportAll">导出全部 Markdown</button>
+    <button class="btn" bindtap="exportSelected">导出选中 Markdown</button>
+  </view>
+
+  <block wx:for="{{records}}" wx:key="case_id" wx:for-item="record">
+    <view class="card" data-id="{{record.case_id}}" bindtap="toggleSelect">
+      <view>{{selectedMap[record.case_id] ? '☑' : '☐'}} {{record.title}}</view>
+      <view class="muted">{{record.case_date}} · {{record.category_id}}</view>
+    </view>
+  </block>
+
+  <view wx:if="{{records.length === 0}}" class="card muted">暂无可导出病例</view>
+</view>

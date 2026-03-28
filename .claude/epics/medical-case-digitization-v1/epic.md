@@ -1,9 +1,9 @@
 ---
 name: medical-case-digitization-v1
-status: backlog
+status: completed
 created: 2026-03-28T11:13:25Z
-updated: 2026-03-28T11:13:25Z
-progress: 0%
+updated: 2026-03-28T11:47:56Z
+progress: 100%
 prd: .claude/prds/medical-case-digitization-v1.md
 github: (will be set on sync)
 ---
@@ -66,14 +66,14 @@ Deliver a usable V1 WeChat Mini Program for personal medical case management wit
 - Estimated effort: 20-28 hours
 
 ## Tasks Created
-- [ ] 001.md - Data model and local storage (parallel: false)
-- [ ] 002.md - Case CRUD and categories (parallel: false)
-- [ ] 003.md - Date list and search (parallel: true)
-- [ ] 004.md - Duplicate warning (parallel: true)
-- [ ] 005.md - Markdown export (parallel: true)
-- [ ] 006.md - PIN lock (parallel: true)
-- [ ] 007.md - OCR.Space integration (parallel: false)
-- [ ] 008.md - Baidu fallback and manual fallback (parallel: false)
+- [x] 001.md - Data model and local storage (parallel: false)
+- [x] 002.md - Case CRUD and categories (parallel: false)
+- [x] 003.md - Date list and search (parallel: true)
+- [x] 004.md - Duplicate warning (parallel: true)
+- [x] 005.md - Markdown export (parallel: true)
+- [x] 006.md - PIN lock (parallel: true)
+- [x] 007.md - OCR.Space integration (parallel: false)
+- [x] 008.md - Baidu fallback and manual fallback (parallel: false)
 
 Total tasks: 8
 Parallel tasks: 4
