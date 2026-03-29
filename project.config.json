@@ -1,23 +1,29 @@
 {
   "description": "Medical case miniapp CCPM workspace",
-  "packOptions": {
-    "ignore": []
-  },
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "libVersion": "2.32.3",
+  "appid": "wx40f672e336d3522c",
+  "projectname": "qingnang-casebook",
   "setting": {
+    "urlCheck": false,
     "es6": true,
     "enhance": true,
     "postcss": true,
     "minified": true,
     "coverView": true,
     "showShadowRootInWxmlPanel": true,
-    "packNpmManually": false,
-    "compileHotReLoad": true,
-    "ignoreUploadUnusedFiles": true
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "compileHotReLoad": false,
+    "uglifyFileName": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
   },
-  "compileType": "miniprogram",
-  "libVersion": "trial",
-  "appid": "touristappid",
-  "projectname": "medical-case-miniapp-ccpm",
   "condition": {},
-  "miniprogramRoot": "miniprogram/"
+  "simulatorPluginLibVersion": {}
 }

@@ -1,28 +1,110 @@
 <view class="container">
-  <view class="card">
-    <view class="title">分类管理</view>
-    <input class="input" placeholder="新分类名称" data-field="newCategoryName" bindinput="onInput" value="{{newCategoryName}}" />
-    <button class="btn" bindtap="addCategory">新增分类</button>
-    <block wx:for="{{categories}}" wx:key="category_id" wx:for-item="cat">
-      <view class="card">
-        <view>{{cat.name}}</view>
-        <view class="muted">ID: {{cat.category_id}}</view>
-        <button wx:if="{{cat.category_id !== 'uncategorized'}}" class="btn" data-id="{{cat.category_id}}" bindtap="startRename">重命名</button>
-        <button wx:if="{{cat.category_id !== 'uncategorized'}}" class="btn btn-danger" data-id="{{cat.category_id}}" bindtap="removeCategory">删除</button>
-      </view>
-    </block>
+  <view class="bg-orb bg-orb-a"></view>
+  <view class="bg-orb bg-orb-b"></view>
 
-    <view wx:if="{{renameCategoryId}}">
-      <input class="input" placeholder="新名称" data-field="renameValue" bindinput="onInput" value="{{renameValue}}" />
-      <button class="btn" bindtap="confirmRename">确认重命名</button>
+  <view class="hero fade-up">
+    <view class="hero-title">设置中心</view>
+    <view class="hero-subtitle">分类管理 · PIN安全 · 立即锁定</view>
+  </view>
+
+  <view class="metric-row fade-up">
+    <view class="metric-card">
+      <view class="metric-label">分类数量</view>
+      <view class="metric-value">{{categories.length}}</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-label">OCR开关</view>
+      <view class="metric-value">{{(ocrSpaceEnabled ? 1 : 0) + (geminiEnabled ? 1 : 0) + (baiduEnabled ? 1 : 0)}}</view>
     </view>
   </view>
 
-  <view class="card">
-    <view class="title">PIN设置</view>
+  <view class="card fade-up">
+    <view class="section-title">分类管理</view>
+    <input class="input" placeholder="新分类名称" data-field="newCategoryName" bindinput="onInput" value="{{newCategoryName}}" />
+
+    <view class="btn-row">
+      <button class="btn btn-secondary" bindtap="addCategory">新增分类</button>
+    </view>
+
+    <block wx:for="{{categories}}" wx:key="category_id" wx:for-item="cat">
+      <view class="category-item">
+        <view class="category-name">{{cat.name}}</view>
+        <view class="muted">ID: {{cat.category_id}}</view>
+
+        <view wx:if="{{cat.category_id !== 'uncategorized'}}" class="btn-row">
+          <button class="btn btn-ghost" data-id="{{cat.category_id}}" bindtap="startRename">重命名</button>
+          <button class="btn btn-danger" data-id="{{cat.category_id}}" bindtap="removeCategory">删除</button>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{renameCategoryId}}" class="rename-box">
+      <input class="input" placeholder="新名称" data-field="renameValue" bindinput="onInput" value="{{renameValue}}" />
+      <view class="btn-row">
+        <button class="btn btn-secondary" bindtap="confirmRename">确认重命名</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card fade-up">
+    <view class="section-title">PIN安全</view>
     <input class="input" type="number" password placeholder="旧PIN" data-field="oldPin" bindinput="onInput" value="{{oldPin}}" />
     <input class="input" type="number" password placeholder="新PIN" data-field="newPin" bindinput="onInput" value="{{newPin}}" />
-    <button class="btn" bindtap="updatePin">更新PIN</button>
-    <button class="btn btn-danger" bindtap="lockNow">立即锁定</button>
+
+    <view class="btn-row">
+      <button class="btn btn-secondary" bindtap="updatePin">更新PIN</button>
+      <button class="btn btn-danger" bindtap="lockNow">立即锁定</button>
+    </view>
+  </view>
+
+  <view class="card fade-up">
+    <view class="section-title">OCR 接口配置</view>
+    <view class="muted">Gemini 为主引擎，OCR.Space 为次级，百度为三级兜底。请开启开关并保存后生效。</view>
+
+    <view class="provider-box">
+      <view class="provider-head">
+        <view class="provider-title">Gemini OCR（主引擎）</view>
+        <switch checked="{{geminiEnabled}}" data-field="geminiEnabled" bindchange="onSwitchChange" />
+      </view>
+      <input class="input" placeholder="Gemini API Key" data-field="geminiApiKey" bindinput="onInput" value="{{geminiApiKey}}" />
+
+      <view class="btn-row">
+        <button class="btn btn-ghost" bindtap="loadGeminiModels">自动获取模型</button>
+        <button class="btn btn-ghost" data-provider="gemini" bindtap="testOcrProvider">测试 Gemini OCR</button>
+      </view>
+
+      <picker mode="selector" range="{{geminiModels}}" range-key="displayName" value="{{geminiModelIndex}}" bindchange="onGeminiModelChange">
+        <view class="picker-input">当前模型：{{geminiModel}}</view>
+      </picker>
+      <view class="muted provider-tip">支持倾斜图与表格识别，建议优先开启。</view>
+    </view>
+
+    <view class="provider-box">
+      <view class="provider-head">
+        <view class="provider-title">OCR.Space（二级）</view>
+        <switch checked="{{ocrSpaceEnabled}}" data-field="ocrSpaceEnabled" bindchange="onSwitchChange" />
+      </view>
+      <input class="input" placeholder="OCR.Space API Key" data-field="ocrSpaceApiKey" bindinput="onInput" value="{{ocrSpaceApiKey}}" />
+      <input class="input" placeholder="语言代码（默认 chs）" data-field="ocrSpaceLanguage" bindinput="onInput" value="{{ocrSpaceLanguage}}" />
+      <view class="btn-row">
+        <button class="btn btn-ghost" data-provider="ocrSpace" bindtap="testOcrProvider">测试 OCR.Space</button>
+      </view>
+    </view>
+
+    <view class="provider-box">
+      <view class="provider-head">
+        <view class="provider-title">百度 OCR（三级）</view>
+        <switch checked="{{baiduEnabled}}" data-field="baiduEnabled" bindchange="onSwitchChange" />
+      </view>
+      <input class="input" placeholder="百度 API Key" data-field="baiduApiKey" bindinput="onInput" value="{{baiduApiKey}}" />
+      <input class="input" password placeholder="百度 Secret Key" data-field="baiduSecretKey" bindinput="onInput" value="{{baiduSecretKey}}" />
+      <view class="btn-row">
+        <button class="btn btn-ghost" data-provider="baidu" bindtap="testOcrProvider">测试 百度 OCR</button>
+      </view>
+    </view>
+
+    <view class="btn-row">
+      <button class="btn btn-primary" bindtap="saveOcrSettings">保存 OCR 配置</button>
+    </view>
   </view>
 </view>

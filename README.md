@@ -1,6 +1,11 @@
-# medical-case-miniapp-ccpm
+# qingnang
 
 Local-first WeChat Mini Program for personal medical case digitization.
+
+## iOS template
+
+- New SwiftUI template is available at `ios/QingNang/`.
+- It keeps the same core model and local-first flow, and uses `patient + date + title` as dedupe key.
 
 ## What is included
 
@@ -8,10 +13,12 @@ Local-first WeChat Mini Program for personal medical case digitization.
 - Mini Program skeleton with:
   - PIN lock/unlock
   - Case CRUD with date grouping and search
+  - Structured case fields: patient + exam result + treatment advice
   - Category management
   - Duplicate warning (same date + title)
   - Markdown export (all/selected)
-  - OCR fallback chain: OCR.Space -> Baidu -> manual input
+  - AI interpretation for prescription/treatment advice (Gemini, manual trigger)
+  - OCR fallback chain: Gemini -> OCR.Space -> Baidu -> manual input
 
 ## Open in WeChat DevTools
 
@@ -22,14 +29,21 @@ Local-first WeChat Mini Program for personal medical case digitization.
 
 ## OCR setup
 
-1. Copy example config:
+默认不内置可用 Key。请在小程序里配置：
+
+1. 打开「设置」页面。
+2. 在「OCR 接口配置」中填写 Gemini / OCR.Space / 百度 OCR 的 key。
+3. 先点「自动获取模型」加载 Gemini 可用模型并选择。
+4. 点「测试 Gemini OCR」确认 key 与模型有效，再按需测试其它引擎。
+5. 点击「保存 OCR 配置」。
+
+可选：你也可以通过本地文件预填配置（仅开发环境）：
 
 ```bash
 cp miniprogram/config/ocr.local.example.js miniprogram/config/ocr.local.js
 ```
 
-2. Fill keys in `miniprogram/config/ocr.local.js`.
-3. Keep `ocr.local.js` local only (already in `.gitignore`).
+`ocr.local.js` 会被 `.gitignore` 忽略，不会提交。
 
 ## Tests
 
@@ -38,6 +52,9 @@ node tests/caseRepository.test.js
 node tests/securityService.test.js
 node tests/markdownExportService.test.js
 node tests/ocrService.test.js
+node tests/ocrSettingsService.test.js
+node tests/recordExtractor.test.js
+node tests/caseClassifier.test.js
 ```
 
 ## Notes

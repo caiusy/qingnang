@@ -1,3 +1,24 @@
-.card {
-  transition: all 0.2s ease;
+.export-item {
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  border: 1rpx solid transparent;
+}
+
+.export-item.is-selected {
+  border-color: #7ea6da;
+  transform: translateY(-2rpx);
+  background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+}
+
+.export-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+  gap: 16rpx;
+}
+
+.export-title {
+  font-size: 30rpx;
+  font-weight: 620;
+  color: #183056;
 }

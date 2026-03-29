@@ -1,11 +1,16 @@
 const baseConfig = {
   ocrSpace: {
-    enabled: true,
+    enabled: false,
     apiKey: "",
     language: "chs",
   },
+  gemini: {
+    enabled: false,
+    apiKey: "",
+    model: "gemini-2.5-pro",
+  },
   baidu: {
-    enabled: true,
+    enabled: false,
     apiKey: "",
     secretKey: "",
   },
@@ -22,6 +27,10 @@ module.exports = {
   ocrSpace: {
     ...baseConfig.ocrSpace,
     ...(localConfig.ocrSpace || {}),
+  },
+  gemini: {
+    ...baseConfig.gemini,
+    ...(localConfig.gemini || {}),
   },
   baidu: {
     ...baseConfig.baidu,

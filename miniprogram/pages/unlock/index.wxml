@@ -1,9 +1,22 @@
-<view class="container">
-  <view class="card">
-    <view class="title">病例库解锁</view>
-    <view class="muted">{{hint}}</view>
+<view class="unlock-page container">
+  <view class="bg-orb bg-orb-a"></view>
+  <view class="bg-orb bg-orb-b"></view>
+
+  <view class="unlock-hero hero fade-up">
+    <view class="chip">PRIVATE SPACE</view>
+    <view class="hero-title">个人资料夹</view>
+    <view class="hero-subtitle">本地优先 · OCR辅助 · 统一导出</view>
+  </view>
+
+  <view class="card unlock-card fade-up">
+    <view class="section-title">{{mode === 'setup' ? '初始化安全入口' : '安全验证'}}</view>
+    <view class="muted unlock-tip">{{hint}}</view>
+
     <input class="input" type="number" password placeholder="请输入4-8位PIN" maxlength="8" bindinput="onPinInput" value="{{pin}}" />
     <input wx:if="{{mode === 'setup'}}" class="input" type="number" password placeholder="请再次输入PIN" maxlength="8" bindinput="onConfirmInput" value="{{confirmPin}}" />
-    <button class="btn btn-primary" bindtap="submit">{{mode === 'setup' ? '设置并进入' : '解锁进入'}}</button>
+
+    <view class="btn-row">
+      <button class="btn btn-primary" bindtap="submit">{{mode === 'setup' ? '设置并进入' : '解锁进入'}}</button>
+    </view>
   </view>
 </view>

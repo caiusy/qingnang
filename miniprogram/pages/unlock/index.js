@@ -12,7 +12,7 @@ Page({
     const isPinSet = securityService.isPinSet();
     this.setData({
       mode: isPinSet ? "unlock" : "setup",
-      hint: isPinSet ? "请输入PIN解锁" : "首次使用，请设置PIN",
+      hint: isPinSet ? "请输入安全口令" : "首次使用，请设置安全口令",
       pin: "",
       confirmPin: "",
     });

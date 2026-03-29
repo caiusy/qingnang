@@ -1,16 +1,46 @@
 <view class="container">
-  <view class="card">
-    <view class="title">导出病例</view>
-    <button class="btn btn-primary" bindtap="exportAll">导出全部 Markdown</button>
-    <button class="btn" bindtap="exportSelected">导出选中 Markdown</button>
+  <view class="bg-orb bg-orb-a"></view>
+  <view class="bg-orb bg-orb-b"></view>
+
+  <view class="hero fade-up">
+    <view class="hero-title">导出病例</view>
+    <view class="hero-subtitle">总计 {{records.length}} 条 · 已选 {{selectedCount}} 条</view>
   </view>
 
-  <block wx:for="{{records}}" wx:key="case_id" wx:for-item="record">
-    <view class="card" data-id="{{record.case_id}}" bindtap="toggleSelect">
-      <view>{{selectedMap[record.case_id] ? '☑' : '☐'}} {{record.title}}</view>
-      <view class="muted">{{record.case_date}} · {{record.category_id}}</view>
+  <view class="metric-row fade-up">
+    <view class="metric-card">
+      <view class="metric-label">可导出</view>
+      <view class="metric-value">{{records.length}}</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-label">已勾选</view>
+      <view class="metric-value">{{selectedCount}}</view>
+    </view>
+  </view>
+
+  <view class="card fade-up">
+    <view class="section-title">导出操作</view>
+    <view class="btn-row">
+      <button class="btn btn-primary" bindtap="exportAll">导出全部</button>
+      <button class="btn btn-secondary" bindtap="exportSelected">导出选中</button>
+    </view>
+    <view class="btn-row">
+      <button class="btn btn-ghost" bindtap="exportAndOpen">导出并直接打开（优先选中）</button>
+    </view>
+  </view>
+
+  <block wx:for="{{records}}" wx:key="case_id" wx:for-item="record" wx:for-index="idx">
+    <view class="card export-item fade-up {{selectedMap[record.case_id] ? 'is-selected' : ''}}" style="animation-delay: {{idx * 0.03}}s;" data-id="{{record.case_id}}" bindtap="toggleSelect">
+      <view class="export-line">
+        <view class="export-title">{{record.title}}</view>
+        <view class="chip">{{selectedMap[record.case_id] ? '已选' : '可选'}}</view>
+      </view>
+      <view class="muted">{{record.case_date}} · {{record.patient || '未填写患者'}} · {{record.category_name}}</view>
     </view>
   </block>
 
-  <view wx:if="{{records.length === 0}}" class="card muted">暂无可导出病例</view>
+  <view wx:if="{{records.length === 0}}" class="card empty-state">
+    <view class="section-title">暂无可导出病例</view>
+    <view class="muted">先新增病例后再进行导出</view>
+  </view>
 </view>

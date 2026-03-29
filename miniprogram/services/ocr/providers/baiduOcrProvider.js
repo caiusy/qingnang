@@ -1,3 +1,5 @@
+const { ensureReadableImagePath } = require("./imagePath");
+
 function request(options) {
   return new Promise((resolve, reject) => {
     wx.request({
@@ -36,7 +38,8 @@ async function recognizeWithBaidu(imagePath, config) {
     throw new Error("Baidu OCR API key/secret is not configured");
   }
 
-  const imageBase64 = readFileAsBase64(imagePath);
+  const localPath = await ensureReadableImagePath(imagePath);
+  const imageBase64 = readFileAsBase64(localPath);
   const accessToken = await getAccessToken(config);
 
   const ocrRes = await request({
@@ -48,6 +51,7 @@ async function recognizeWithBaidu(imagePath, config) {
     data: {
       image: imageBase64,
       language_type: "CHN_ENG",
+      detect_direction: "true",
     },
   });
 
@@ -64,6 +68,19 @@ async function recognizeWithBaidu(imagePath, config) {
   };
 }
 
+async function testBaiduCredentials(config) {
+  if (!config || !config.apiKey || !config.secretKey) {
+    throw new Error("Baidu OCR API key/secret is not configured");
+  }
+  await getAccessToken(config);
+  return {
+    ok: true,
+    provider: "baidu",
+    message: "Baidu OCR key is valid",
+  };
+}
+
 module.exports = {
   recognizeWithBaidu,
+  testBaiduCredentials,
 };

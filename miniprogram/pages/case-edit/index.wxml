@@ -1,24 +1,98 @@
 <view class="container">
-  <view class="card">
-    <view class="title">{{caseId ? '编辑病例' : '新增病例'}}</view>
-    <input class="input" placeholder="病例日期（YYYY-MM-DD）" data-field="case_date" bindinput="setField" value="{{case_date}}" />
+  <view class="bg-orb bg-orb-a"></view>
+  <view class="bg-orb bg-orb-b"></view>
+
+  <view class="hero fade-up">
+    <view class="hero-title">{{caseId ? '编辑病例' : '新增病例'}}</view>
+    <view class="hero-subtitle">完善基础信息后即可保存到本地档案</view>
+  </view>
+
+  <view class="metric-row fade-up">
+    <view class="metric-card">
+      <view class="metric-label">当前模式</view>
+      <view class="metric-value">{{caseId ? '编辑' : '新建'}}</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-label">图片数量</view>
+      <view class="metric-value">{{image_paths.length}}</view>
+    </view>
+  </view>
+
+  <view class="card fade-up">
+    <view class="section-title">基础信息</view>
+    <view class="date-row">
+      <input class="input date-input" placeholder="病例日期（YYYY-MM-DD）" data-field="case_date" bindinput="setField" value="{{case_date}}" />
+      <button class="btn btn-ghost date-btn" bindtap="setToday">今天</button>
+    </view>
+    <input class="input" placeholder="患者姓名（必填）" data-field="patient" bindinput="setField" value="{{patient}}" />
     <input class="input" placeholder="病例标题" data-field="title" bindinput="setField" value="{{title}}" />
-    <textarea class="input" placeholder="备注" data-field="notes" bindinput="setField" value="{{notes}}" />
+
+    <view class="smart-head">
+      <view class="smart-title">智能提取预览</view>
+      <view wx:if="{{ocr_provider}}" class="chip">{{ocr_provider}}</view>
+    </view>
+    <view class="smart-grid">
+      <view class="smart-item">
+        <view class="smart-label">关键词</view>
+        <view class="smart-value">{{ocr_keywords_text || '未生成'}}</view>
+      </view>
+      <view class="smart-item">
+        <view class="smart-label">分类建议</view>
+        <view class="smart-value">{{category_name}}</view>
+      </view>
+    </view>
+
+    <textarea class="input" auto-height maxlength="-1" placeholder="检查结果（如化验结果、影像结论等）" data-field="exam_result" bindinput="setField" value="{{exam_result}}" />
+    <textarea class="input" auto-height maxlength="-1" placeholder="药方/处置意见（可编辑，自动换行显示）" data-field="treatment_advice" bindinput="setField" value="{{treatment_advice}}" />
+    <view class="btn-row compact-row">
+      <button class="btn btn-secondary" bindtap="copyTreatmentAdvice">复制药方</button>
+      <button class="btn btn-danger" bindtap="clearTreatmentAdvice">一键清空</button>
+    </view>
+    <view class="btn-row compact-row">
+      <button class="btn btn-secondary" bindtap="runAiInterpretation">AI专业解读</button>
+      <button class="btn btn-ghost" bindtap="toggleRawOcr">{{show_ocr_raw ? '隐藏原文' : '查看原文'}}</button>
+    </view>
+
+    <view wx:if="{{show_ocr_raw}}" class="raw-wrap">
+      <view class="raw-title">OCR 原文（用于核对）</view>
+      <view class="btn-row raw-btn-row">
+        <button class="btn btn-secondary" bindtap="copyRawOcr">复制原文</button>
+      </view>
+      <text class="raw-content" selectable="true">{{ocr_raw_text || '暂无'}}</text>
+      <view wx:if="{{ocr_table_markdown}}" class="raw-title">OCR 表格</view>
+      <text wx:if="{{ocr_table_markdown}}" class="raw-content" selectable="true">{{ocr_table_markdown}}</text>
+    </view>
+
+    <textarea class="input" auto-height maxlength="-1" placeholder="补充备注（自动精炼，可手动编辑）" data-field="notes" bindinput="setField" value="{{notes}}" />
+    <textarea class="input" auto-height maxlength="-1" placeholder="AI解读（识别药方/处置意见后自动生成，可手动修订）" data-field="ai_interpretation" bindinput="setField" value="{{ai_interpretation}}" />
 
     <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange">
-      <view class="input">分类：{{category_id}}</view>
+      <view class="picker-input">分类：{{category_name}}</view>
     </picker>
 
-    <button class="btn" bindtap="chooseImage">拍照/选图</button>
-    <button class="btn" bindtap="runOcr">识别文字（手动触发）</button>
+    <view class="btn-row">
+      <button class="btn btn-primary" bindtap="saveCase">保存病例</button>
+    </view>
+  </view>
+
+  <view class="card fade-up">
+    <view class="section-title">附件与 OCR</view>
     <view class="muted">已选 {{image_paths.length}} 张</view>
+
+    <view class="btn-row">
+      <button class="btn btn-secondary" bindtap="chooseImage">拍照/选图</button>
+      <button class="btn btn-ghost" bindtap="runOcr">识别文字</button>
+    </view>
+
     <block wx:for="{{image_paths}}" wx:key="*this" wx:for-item="path" wx:for-index="idx">
-      <view class="card">
-        <image src="{{path}}" mode="aspectFit" style="width: 100%; height: 280rpx;" />
+      <view class="image-card">
+        <image src="{{path}}" mode="aspectFill" class="preview-image" />
         <button class="btn btn-danger" data-index="{{idx}}" bindtap="removeImage">移除</button>
       </view>
     </block>
 
-    <button class="btn btn-primary" bindtap="saveCase">保存病例</button>
+    <view wx:if="{{image_paths.length === 0}}" class="empty-state">
+      <view class="muted">添加图片后可手动触发 OCR 识别</view>
+    </view>
   </view>
 </view>

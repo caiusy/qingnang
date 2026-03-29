@@ -1,5 +1,45 @@
-.card .card {
-  background: #f9fafb;
-  box-shadow: none;
-  border: 1rpx solid #e5e7eb;
+.category-item {
+  margin-top: 14rpx;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  background: #f8fbff;
+  border: 1rpx solid #dbe8fb;
+}
+
+.category-name {
+  font-size: 30rpx;
+  font-weight: 620;
+  color: #173258;
+  margin-bottom: 4rpx;
+}
+
+.rename-box {
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid #dbe6f5;
+}
+
+.provider-box {
+  margin-top: 14rpx;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  background: #f9fbff;
+  border: 1rpx solid #dbe7fa;
+}
+
+.provider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.provider-title {
+  font-size: 30rpx;
+  font-weight: 620;
+  color: #173258;
+}
+
+.provider-tip {
+  margin-top: 8rpx;
 }

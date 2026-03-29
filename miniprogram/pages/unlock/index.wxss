@@ -1,5 +1,18 @@
-.container {
+.unlock-page {
   min-height: 100vh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.unlock-hero {
+  margin-bottom: 18rpx;
+}
+
+.unlock-card {
+  border: 1rpx solid rgba(165, 188, 224, 0.42);
+}
+
+.unlock-tip {
+  margin-bottom: 14rpx;
 }

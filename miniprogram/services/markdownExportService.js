@@ -7,9 +7,25 @@ function buildCaseMarkdown(record, categoryName) {
   lines.push(`## ${escapeMarkdown(record.title)} (${record.case_date})`);
   lines.push("");
   lines.push(`- Case ID: ${record.case_id}`);
+  lines.push(`- Patient: ${escapeMarkdown(record.patient || "")}`);
   lines.push(`- Category: ${escapeMarkdown(categoryName || record.category_id || "")}`);
   lines.push(`- Updated At: ${record.updated_at}`);
   lines.push("");
+  if (record.exam_result) {
+    lines.push("### Exam Result");
+    lines.push(escapeMarkdown(record.exam_result));
+    lines.push("");
+  }
+  if (record.treatment_advice) {
+    lines.push("### Treatment Advice");
+    lines.push(escapeMarkdown(record.treatment_advice));
+    lines.push("");
+  }
+  if (record.ai_interpretation) {
+    lines.push("### AI Interpretation");
+    lines.push(escapeMarkdown(record.ai_interpretation));
+    lines.push("");
+  }
   if (record.notes) {
     lines.push("### Notes");
     lines.push(escapeMarkdown(record.notes));
@@ -60,9 +76,15 @@ function createMarkdownExportService() {
     }
     const fs = wx.getFileSystemManager();
     const base = wx.env.USER_DATA_PATH;
-    const filePath = `${base}/cases-export-${Date.now()}.md`;
-    fs.writeFileSync(filePath, content, "utf8");
-    return filePath;
+    const stamp = Date.now();
+    const mdPath = `${base}/cases-export-${stamp}.md`;
+    const txtPath = `${base}/cases-export-${stamp}.txt`;
+    fs.writeFileSync(mdPath, content, "utf8");
+    fs.writeFileSync(txtPath, content, "utf8");
+    return {
+      mdPath,
+      txtPath,
+    };
   }
 
   return {

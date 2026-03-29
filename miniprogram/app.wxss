@@ -1,51 +1,218 @@
 page {
-  background: #f3f4f6;
-  color: #111827;
-  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+  color: #122033;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  background: linear-gradient(180deg, #ecf3ff 0%, #f8f9fc 48%, #f7f4ee 100%);
+}
+
+button::after {
+  border: none;
 }
 
 .container {
   padding: 24rpx;
+  position: relative;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 999rpx;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb-a {
+  width: 340rpx;
+  height: 340rpx;
+  right: -120rpx;
+  top: 40rpx;
+  background: radial-gradient(circle at 30% 30%, rgba(69, 132, 214, 0.35), rgba(69, 132, 214, 0));
+}
+
+.bg-orb-b {
+  width: 260rpx;
+  height: 260rpx;
+  left: -110rpx;
+  top: 360rpx;
+  background: radial-gradient(circle at 40% 40%, rgba(131, 170, 229, 0.28), rgba(131, 170, 229, 0));
+}
+
+.hero {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #132742 0%, #244c80 58%, #3f7cbc 100%);
+  box-shadow: 0 14rpx 40rpx rgba(24, 48, 83, 0.26);
+  color: #ffffff;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 220rpx;
+  height: 220rpx;
+  right: -70rpx;
+  top: -90rpx;
+  border-radius: 999rpx;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+}
+
+.hero-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-subtitle {
+  margin-top: 8rpx;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 24rpx;
+  position: relative;
+  z-index: 1;
 }
 
 .card {
-  background: #ffffff;
-  border-radius: 18rpx;
-  padding: 20rpx;
-  margin-bottom: 20rpx;
-  box-shadow: 0 4rpx 14rpx rgba(17, 24, 39, 0.08);
+  margin-bottom: 18rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10rpx);
+  box-shadow: 0 8rpx 24rpx rgba(20, 31, 53, 0.1);
+  padding: 22rpx;
+  position: relative;
+  z-index: 1;
 }
 
-.title {
-  font-size: 34rpx;
-  font-weight: 600;
+.section-title {
+  font-size: 30rpx;
+  font-weight: 650;
   margin-bottom: 14rpx;
 }
 
-.input {
-  border: 1rpx solid #d1d5db;
-  border-radius: 12rpx;
-  padding: 14rpx;
+.title {
+  font-size: 32rpx;
+  font-weight: 650;
   margin-bottom: 12rpx;
-  background: #ffffff;
-}
-
-.btn {
-  margin-top: 10rpx;
-  border-radius: 12rpx;
-}
-
-.btn-primary {
-  background: #1f2937;
-  color: #ffffff;
-}
-
-.btn-danger {
-  background: #b91c1c;
-  color: #ffffff;
 }
 
 .muted {
-  color: #6b7280;
+  color: #5f6d82;
   font-size: 24rpx;
+}
+
+.input {
+  border: 1rpx solid #d5deeb;
+  border-radius: 16rpx;
+  background: #ffffff;
+  padding: 18rpx;
+  margin-bottom: 14rpx;
+  box-sizing: border-box;
+  min-height: 84rpx;
+}
+
+.picker-input {
+  border: 1rpx solid #d5deeb;
+  border-radius: 16rpx;
+  background: #ffffff;
+  padding: 18rpx;
+  margin-bottom: 14rpx;
+}
+
+.btn-row {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 8rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin: 0;
+  border: 1rpx solid transparent;
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #16345d 0%, #245ea3 100%);
+  box-shadow: 0 10rpx 18rpx rgba(27, 68, 118, 0.24);
+}
+
+.btn-secondary {
+  color: #1f3860;
+  background: #eaf2ff;
+  border-color: #c8daf7;
+}
+
+.btn-danger {
+  color: #ffffff;
+  background: linear-gradient(135deg, #962b2b 0%, #d24343 100%);
+}
+
+.btn-ghost {
+  color: #395074;
+  background: #f8fbff;
+  border-color: #d8e4f6;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: #2a4e7f;
+  background: #e9f2ff;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40rpx 24rpx;
+}
+
+.metric-row {
+  display: flex;
+  gap: 14rpx;
+  margin-bottom: 12rpx;
+}
+
+.metric-card {
+  flex: 1;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(180deg, #ffffff, #f3f8ff);
+  border: 1rpx solid #dae6f8;
+}
+
+.metric-label {
+  color: #61748f;
+  font-size: 22rpx;
+}
+
+.metric-value {
+  margin-top: 6rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #15345c;
+}
+
+.fade-up {
+  animation: fadeUp 0.35s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(12rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }

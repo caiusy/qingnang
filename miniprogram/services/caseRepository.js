@@ -62,10 +62,27 @@ function createCaseRepository(adapter) {
     const next = {
       ...existing,
       ...patch,
+      patient: patch.patient ? String(patch.patient).trim() : String(existing.patient || ""),
       title: patch.title ? String(patch.title).trim() : existing.title,
       case_date: patch.case_date ? String(patch.case_date).trim() : existing.case_date,
+      exam_result: Object.prototype.hasOwnProperty.call(patch, "exam_result")
+        ? String(patch.exam_result || "").trim()
+        : String(existing.exam_result || ""),
+      treatment_advice: Object.prototype.hasOwnProperty.call(patch, "treatment_advice")
+        ? String(patch.treatment_advice || "").trim()
+        : String(existing.treatment_advice || ""),
+      ai_interpretation: Object.prototype.hasOwnProperty.call(patch, "ai_interpretation")
+        ? String(patch.ai_interpretation || "").trim()
+        : String(existing.ai_interpretation || ""),
+      ocr_draft: Object.prototype.hasOwnProperty.call(patch, "ocr_draft")
+        ? String(patch.ocr_draft || "")
+        : String(existing.ocr_draft || ""),
       updated_at: nowIso(),
     };
+
+    if (!next.patient) {
+      throw new Error("Patient name is required");
+    }
 
     if (!next.title) {
       throw new Error("Case title is required");
@@ -74,7 +91,7 @@ function createCaseRepository(adapter) {
       throw new Error("Case date is required");
     }
 
-    next.dedupe_key = buildDedupeKey(next.case_date, next.title);
+    next.dedupe_key = buildDedupeKey(next.patient, next.case_date, next.title);
     adapter.set(itemKey(caseId), next);
     return next;
   }
@@ -106,14 +123,25 @@ function createCaseRepository(adapter) {
     }
 
     return listAll().filter((record) => {
+      const patient = String(record.patient || "").toLowerCase();
       const title = String(record.title || "").toLowerCase();
       const notes = String(record.notes || "").toLowerCase();
-      return title.includes(q) || notes.includes(q);
+      const examResult = String(record.exam_result || "").toLowerCase();
+      const treatmentAdvice = String(record.treatment_advice || "").toLowerCase();
+      const interpretation = String(record.ai_interpretation || "").toLowerCase();
+      return (
+        patient.includes(q) ||
+        title.includes(q) ||
+        notes.includes(q) ||
+        examResult.includes(q) ||
+        treatmentAdvice.includes(q) ||
+        interpretation.includes(q)
+      );
     });
   }
 
-  function findDuplicate(caseDate, title, excludeCaseId) {
-    const dedupeKey = buildDedupeKey(caseDate, title);
+  function findDuplicate(patient, caseDate, title, excludeCaseId) {
+    const dedupeKey = buildDedupeKey(patient, caseDate, title);
     return listAll().find((record) => {
       if (excludeCaseId && record.case_id === excludeCaseId) {
         return false;

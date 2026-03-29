@@ -1,32 +1,70 @@
 <view class="container">
-  <view class="card">
-    <view class="title">病例列表</view>
-    <input class="input" placeholder="搜索标题或备注" bindinput="onSearchInput" value="{{searchKeyword}}" />
-    <button class="btn" bindtap="applySearch">搜索</button>
+  <view class="bg-orb bg-orb-a"></view>
+  <view class="bg-orb bg-orb-b"></view>
 
-    <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange">
-      <view class="input">分类筛选：{{activeCategoryName}}</view>
-    </picker>
-
-    <button class="btn btn-primary" bindtap="openCreate">新增病例</button>
-    <button class="btn" bindtap="openExport">导出</button>
-    <button class="btn" bindtap="openSettings">设置</button>
+  <view class="hero fade-up">
+    <view class="hero-title">个人资料夹</view>
+    <view class="hero-subtitle">共 {{totalCount}} 条记录 · {{activeCategoryName}}</view>
   </view>
 
-  <block wx:for="{{groups}}" wx:key="date" wx:for-item="group">
-    <view class="card">
-      <view class="title">{{group.date}}</view>
+  <view class="metric-row fade-up">
+    <view class="metric-card">
+      <view class="metric-label">病例总数</view>
+      <view class="metric-value">{{totalCount}}</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-label">日期分组</view>
+      <view class="metric-value">{{groupCount}}</view>
+    </view>
+  </view>
+
+  <view class="card fade-up">
+    <view class="section-title">检索与筛选</view>
+    <input class="input" placeholder="搜索患者/标题/检查结果/处置意见/AI解读/备注" bindinput="onSearchInput" value="{{searchKeyword}}" />
+
+    <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange">
+      <view class="picker-input">分类筛选：{{activeCategoryName}}</view>
+    </picker>
+
+    <view class="btn-row">
+      <button class="btn btn-secondary" bindtap="applySearch">搜索</button>
+      <button class="btn btn-ghost" bindtap="clearFilters">重置</button>
+    </view>
+
+    <view class="btn-row action-row">
+      <button class="btn btn-primary" bindtap="openCreate">新增病例</button>
+      <button class="btn btn-secondary" bindtap="openExport">导出</button>
+      <button class="btn btn-ghost" bindtap="openSettings">设置</button>
+    </view>
+  </view>
+
+  <block wx:for="{{groups}}" wx:key="date" wx:for-item="group" wx:for-index="idx">
+    <view class="card date-group-card fade-up" style="animation-delay: {{idx * 0.04}}s;">
+      <view class="group-head">
+        <view class="section-title group-title">{{group.date}}</view>
+        <view class="chip">{{group.items.length}} 条</view>
+      </view>
       <block wx:for="{{group.items}}" wx:key="case_id" wx:for-item="caseItem">
-        <view class="card">
-          <view>{{caseItem.title}}</view>
-          <view class="muted">分类：{{caseItem.category_id}}</view>
+        <view class="case-item">
+          <view class="case-top">
+            <view class="case-title">{{caseItem.title}}</view>
+            <view class="chip">{{caseItem.category_name}}</view>
+          </view>
+          <view class="muted">患者：{{caseItem.patient || '未填写'}}</view>
+          <view wx:if="{{caseItem.exam_result}}" class="muted">检查结果：{{caseItem.exam_result}}</view>
+          <view wx:if="{{caseItem.treatment_advice}}" class="muted">处置意见：{{caseItem.treatment_advice}}</view>
           <view class="muted">更新时间：{{caseItem.updated_at}}</view>
-          <button class="btn" data-id="{{caseItem.case_id}}" bindtap="openEdit">编辑</button>
-          <button class="btn btn-danger" data-id="{{caseItem.case_id}}" bindtap="deleteCase">删除</button>
+          <view class="btn-row">
+            <button class="btn btn-secondary" data-id="{{caseItem.case_id}}" bindtap="openEdit">编辑</button>
+            <button class="btn btn-danger" data-id="{{caseItem.case_id}}" bindtap="deleteCase">删除</button>
+          </view>
         </view>
       </block>
     </view>
   </block>
 
-  <view wx:if="{{groups.length === 0}}" class="card muted">暂无病例数据</view>
+  <view wx:if="{{groups.length === 0}}" class="card empty-state">
+    <view class="section-title">暂无病例数据</view>
+    <view class="muted">点击“新增病例”开始创建第一条记录</view>
+  </view>
 </view>

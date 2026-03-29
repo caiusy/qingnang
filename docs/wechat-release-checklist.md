@@ -13,8 +13,8 @@
 
 ## Pre-release
 
-1. Verify OCR keys are configured in local-only file `miniprogram/config/ocr.local.js`.
-2. Confirm no secrets are committed (`ocr.local.js` is ignored).
+1. Open app settings page and verify OCR provider key test passes.
+2. If using `miniprogram/config/ocr.local.js`, confirm no secrets are committed (`ocr.local.js` is ignored).
 3. Re-run node tests in `tests/`.
 
 ## Submit for review

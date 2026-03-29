@@ -1,5 +1,43 @@
-.card .card {
-  background: #f9fafb;
-  box-shadow: none;
-  border: 1rpx solid #e5e7eb;
+.action-row .btn {
+  flex: 1;
+}
+
+.action-row {
+  margin-top: 12rpx;
+}
+
+.group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.group-title {
+  margin-bottom: 0;
+}
+
+.date-group-card {
+  padding-bottom: 10rpx;
+}
+
+.case-item {
+  margin-top: 14rpx;
+  padding: 18rpx;
+  border-radius: 16rpx;
+  background: #f9fbff;
+  border: 1rpx solid #dce7f8;
+}
+
+.case-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+  gap: 16rpx;
+}
+
+.case-title {
+  font-size: 30rpx;
+  font-weight: 620;
+  color: #142844;
 }
